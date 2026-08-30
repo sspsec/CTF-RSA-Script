@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.py[cod]
+.idea/
+.DS_Store
+
+# Local/generated key material. Keep only intentionally documented fixtures.
+privatekey.pem
+flag.pem
