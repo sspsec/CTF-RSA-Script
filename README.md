@@ -1,9 +1,12 @@
+<p align="right"><strong>English</strong> | <a href="README_CN.md">简体中文</a></p>
+
 # CTF-RSA-Script
-常见CTF出题脚本与解题脚本， 方便简单题型直接套脚本 hhh~
 
-## 环境准备
+A collection of Python challenge-generation and solver scripts for common CTF RSA attacks.
 
-Python 3.10+，依赖：`gmpy2`、`libnum`、`pycryptodome`。建议在虚拟环境中安装：
+## Setup
+
+Requires Python 3.10+ with `gmpy2`, `libnum`, and `pycryptodome`. Using a virtual environment is recommended:
 
 ```bash
 python -m venv .venv
@@ -11,4 +14,15 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-脚本按攻击类型命名；带 `_answer` 后缀的是参考解答。仓库中的 PEM 文件仅用于本地 CTF 示例，禁止复用于真实系统。
+## Included Attack Categories
+
+Scripts are named by attack/topic; files ending in `_answer.py` contain the corresponding reference solutions:
+
+- **Basic RSA & Key Parsing**: PEM public/private key generation & reading (`公钥私钥生成.py`, `公钥私钥读取.py`, `私钥生成.py`, `私钥读取.py`, `simpleRSA.py`, `simpleRSA2.py`)
+- **Low Public Exponent (`e`) & Broadcast Attack**: `低加密指数攻击.py`, `低加密指数广播攻击.py`
+- **Wiener's Attack**: `维纳攻击.py`
+- **Common Modulus Attack**: `共模攻击.py`
+- **CRT Parameter Leak (`dp` / `dq`)**: `dp泄露.py`, `dp,dq.py`
+- **Special Modulus Cases**: `基于N分解的RSA.py`, `N不互素.py`, `n是p的r次方.py`
+
+> **Notice**: Any PEM files in this repository are strictly for local CTF practice and must never be reused in production systems.
